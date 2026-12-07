@@ -452,6 +452,32 @@ def bujikorekinin():
     d.text((126, 404), "但だ、造作すること莫れ", font=font(36), fill=INK)
     return _save(img, "bujikorekinin_cover.png")
 
+# ---- 前後際断(有料・単発): 薪と灰がそれぞれ自分の台(法位)に立ち、あいだに際(すきま)がある ----
+def zengosaidan():
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    base = 380
+    # 前: 薪(横たわる細長い矩形)と、その台
+    lx0, lx1 = 790, 930
+    d.line([(lx0 - 10, base), (lx1 + 10, base)], fill=INK, width=2)
+    d.rectangle([lx0, base - 36, lx1, base - 6], outline=INK, width=2)
+    d.ellipse([lx1 - 14, base - 36, lx1 + 14, base - 6], outline=INK, width=2)
+    # 後: 灰(低い小山と細かな点)と、その台
+    ax0, ax1 = 1030, 1170
+    d.line([(ax0 - 10, base), (ax1 + 10, base)], fill=INK, width=2)
+    d.arc([ax0, base - 40, ax1, base + 40], start=180, end=360, fill=ACCENT, width=2)
+    for i, (px, py) in enumerate([(1060, base - 12), (1085, base - 22), (1100, base - 9),
+                                  (1118, base - 18), (1138, base - 10), (1076, base - 6)]):
+        d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=ACCENT)
+    # 際: 二つの台のあいだの、細い縦の切れ目
+    gx = (lx1 + 10 + ax0 - 10) // 2
+    d.line([(gx, base - 70), (gx, base + 30)], fill=ACCENT, width=1)
+    # タイトル
+    draw_spaced(d, "前後際断", 118, 214, font(100), INK, 16)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "薪は薪の位、灰は灰の位", font=font(36), fill=INK)
+    return _save(img, "zengosaidan_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -553,6 +579,8 @@ def main(argv):
         sottakudouji()
     elif len(argv) >= 2 and argv[1] == "bujikorekinin":
         bujikorekinin()
+    elif len(argv) >= 2 and argv[1] == "zengosaidan":
+        zengosaidan()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
