@@ -478,6 +478,28 @@ def zengosaidan():
     d.text((126, 404), "薪は薪の位、灰は灰の位", font=font(36), fill=INK)
     return _save(img, "zengosaidan_cover.png")
 
+# ---- 柔軟心(有料・単発): 握りしめた小さな環と、上向きにひらいた大きな弧(手のひら)と一点 ----
+def nyunanshin():
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    # 握りしめた手: 小さく閉じた二重の環
+    fx, fy = 820, 330
+    d.ellipse([fx - 30, fy - 30, fx + 30, fy + 30], outline=INK, width=2)
+    d.ellipse([fx - 14, fy - 14, fx + 14, fy + 14], outline=INK, width=2)
+    # ひらいた手のひら: 上向きの浅い弧
+    cx, cy, rx, ry = 1060, 300, 130, 90
+    d.arc([cx - rx, cy - ry, cx + rx, cy + ry], start=15, end=165, fill=INK, width=2)
+    # 手のひらに載る一点
+    d.ellipse([cx - 9, cy + 50, cx + 9, cy + 68], fill=ACCENT)
+    # 二つのあいだの、ほどけていく点線
+    for x in range(fx + 50, cx - rx - 10, 16):
+        d.line([(x, fy), (x + 6, fy)], fill=ACCENT, width=2)
+    # タイトル
+    draw_spaced(d, "柔軟心", 118, 214, font(120), INK, 22)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "握りしめた手を、ひらく", font=font(36), fill=INK)
+    return _save(img, "nyunanshin_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -581,6 +603,8 @@ def main(argv):
         bujikorekinin()
     elif len(argv) >= 2 and argv[1] == "zengosaidan":
         zengosaidan()
+    elif len(argv) >= 2 and argv[1] == "nyunanshin":
+        nyunanshin()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
