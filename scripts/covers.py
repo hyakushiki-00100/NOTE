@@ -550,7 +550,7 @@ def suigetsukuuge():
     # タイトル
     draw_spaced(d, "水月空華", 118, 214, font(100), INK, 16)
     d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
-    d.text((126, 404), "消えると知って、なお手を尽くす", font=font(34), fill=INK)
+    d.text((126, 404), "消えると知って、手を尽くす", font=font(36), fill=INK)
     return _save(img, "suigetsukuuge_cover.png")
 
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
