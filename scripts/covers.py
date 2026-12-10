@@ -553,6 +553,32 @@ def suigetsukuuge():
     d.text((126, 404), "消えると知って、手を尽くす", font=font(36), fill=INK)
     return _save(img, "suigetsukuuge_cover.png")
 
+# ---- 吹毛剣(有料・単発): 刃に触れた一本の毛が二つに分かれ、下に砥石が置かれる ----
+def suimouken():
+    import math as _m
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    # 刃: 右上がりの細い長い線(刃先側)と、背の平行線
+    x0, y0, x1, y1 = 760, 420, 1170, 230
+    d.line([(x0, y0), (x1, y1)], fill=INK, width=3)
+    d.line([(x0 + 4, y0 + 14), (x1 - 30, y1 + 26)], fill=INK, width=1)
+    # 柄
+    d.line([(x0 - 70, y0 + 32), (x0, y0)], fill=INK, width=9)
+    # 吹かれて刃に触れ、二つに分かれた毛
+    mx, my = 1000, 309
+    def hair(pts):
+        d.line(pts, fill=ACCENT, width=2)
+    hair([(mx - 64, my - 96), (mx - 44, my - 66), (mx - 26, my - 38), (mx - 10, my - 14)])
+    hair([(mx + 6, my + 12), (mx + 20, my + 40), (mx + 30, my + 74), (mx + 34, my + 106)])
+    # 砥石
+    d.rectangle([800, 500, 1100, 528], outline=INK, width=2)
+    d.line([(820, 514), (1080, 514)], fill=ACCENT, width=1)
+    # タイトル
+    draw_spaced(d, "吹毛剣", 118, 214, font(104), INK, 20)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "使ったら、すぐ研ぐ", font=font(36), fill=INK)
+    return _save(img, "suimouken_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -662,6 +688,8 @@ def main(argv):
         makumouzou()
     elif len(argv) >= 2 and argv[1] == "suigetsukuuge":
         suigetsukuuge()
+    elif len(argv) >= 2 and argv[1] == "suimouken":
+        suimouken()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
