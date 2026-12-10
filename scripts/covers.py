@@ -523,6 +523,36 @@ def makumouzou():
     d.text((126, 404), "事実に、物語を足さない", font=font(36), fill=INK)
     return _save(img, "makumouzou_cover.png")
 
+# ---- 水月空華(有料・単発): 水面の上の月と、さざ波に崩れる水月、空に浮かぶ五点の花 ----
+def suigetsukuuge():
+    import math as _m
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    cx, water = 975, 340
+    r = 46
+    # 月(上)
+    d.ellipse([cx - r, water - 150 - r, cx + r, water - 150 + r], outline=INK, width=2)
+    # 水面
+    d.line([(cx - 200, water), (cx + 200, water)], fill=INK, width=1)
+    # 水月: 横向きの短い線の重なりで、さざ波に崩れた月を描く
+    for i, dy in enumerate(range(18, 18 + 2 * r, 9)):
+        half = int(_m.sqrt(max(r * r - (dy - 18 - r) ** 2, 0)))
+        if half < 6:
+            continue
+        shift = (8 if i % 2 == 0 else -8)
+        d.line([(cx - half + shift, water + dy), (cx + half + shift, water + dy)], fill=ACCENT, width=2)
+    # 空華: 何もない空に浮かぶ五点の花
+    fx, fy, fr = cx + 150, water - 210, 16
+    for k in range(5):
+        a = _m.radians(-90 + k * 72)
+        px, py = fx + fr * _m.cos(a), fy + fr * _m.sin(a)
+        d.ellipse([px - 4, py - 4, px + 4, py + 4], fill=ACCENT)
+    # タイトル
+    draw_spaced(d, "水月空華", 118, 214, font(100), INK, 16)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "消えると知って、なお手を尽くす", font=font(34), fill=INK)
+    return _save(img, "suigetsukuuge_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -630,6 +660,8 @@ def main(argv):
         nyunanshin()
     elif len(argv) >= 2 and argv[1] == "makumouzou":
         makumouzou()
+    elif len(argv) >= 2 and argv[1] == "suigetsukuuge":
+        suigetsukuuge()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
