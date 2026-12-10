@@ -500,6 +500,29 @@ def nyunanshin():
     d.text((126, 404), "握りしめた手を、ひらく", font=font(36), fill=INK)
     return _save(img, "nyunanshin_cover.png")
 
+# ---- 莫妄想(有料・単発): 重なり合う波線(物語)を一本の縦線で切り、その先には直線(事実)が一本だけ ----
+def makumouzou():
+    import math as _m
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    x0, cut, x1, cy = 770, 1000, 1180, 330
+    # 物語: 振幅と位相の違う波線を何本も重ねる(左側)
+    for k in range(6):
+        amp = 14 + k * 7
+        ph = k * 0.9
+        col = tuple(int(INK[i] * (0.35 + 0.1 * k) + BG[i] * (0.65 - 0.1 * k)) for i in range(3))
+        pts = [(x, cy + amp * _m.sin((x - x0) / 22.0 + ph)) for x in range(x0, cut - 8, 3)]
+        d.line(pts, fill=col, width=1)
+    # 一言: 縦の一本線
+    d.line([(cut, cy - 95), (cut, cy + 95)], fill=ACCENT, width=3)
+    # 事実: 右側に一本の直線だけ
+    d.line([(cut + 20, cy), (x1, cy)], fill=INK, width=2)
+    # タイトル
+    draw_spaced(d, "莫妄想", 118, 214, font(120), INK, 22)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "事実に、物語を足さない", font=font(36), fill=INK)
+    return _save(img, "makumouzou_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -605,6 +628,8 @@ def main(argv):
         zengosaidan()
     elif len(argv) >= 2 and argv[1] == "nyunanshin":
         nyunanshin()
+    elif len(argv) >= 2 and argv[1] == "makumouzou":
+        makumouzou()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
