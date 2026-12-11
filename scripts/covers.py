@@ -579,6 +579,33 @@ def suimouken():
     d.text((126, 404), "使ったら、すぐ研ぐ", font=font(36), fill=INK)
     return _save(img, "suimouken_cover.png")
 
+# ---- 惺惺着(有料・単発): 開いた目と、左から届く呼びかけ・右へ返る応答の波 ----
+def seiseijaku():
+    import math as _m
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    cx, cy = 960, 330
+    # 目: 上下二本の弧で開いた目の輪郭
+    w, h = 150, 62
+    top = [(cx + w * _m.cos(_m.radians(a)), cy - h * _m.sin(_m.radians(a))) for a in range(0, 181, 3)]
+    bot = [(cx + w * _m.cos(_m.radians(a)), cy + h * _m.sin(_m.radians(a))) for a in range(0, 181, 3)]
+    d.line(top, fill=INK, width=2)
+    d.line(bot, fill=INK, width=2)
+    # 瞳(醒めている一点)
+    d.ellipse([cx - 30, cy - 30, cx + 30, cy + 30], outline=INK, width=2)
+    d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=ACCENT)
+    # 呼びかけ(左)と応答(右)の弧
+    for i, rr in enumerate((40, 62, 84)):
+        lx = cx - w - 30
+        d.arc([lx - rr, cy - rr, lx + rr, cy + rr], 140, 220, fill=ACCENT, width=2)
+        rx = cx + w + 30
+        d.arc([rx - rr, cy - rr, rx + rr, cy + rr], -40, 40, fill=INK, width=1 if i else 2)
+    # タイトル
+    draw_spaced(d, "惺惺着", 118, 214, font(104), INK, 20)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "目を覚ましておれ", font=font(36), fill=INK)
+    return _save(img, "seiseijaku_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -690,6 +717,8 @@ def main(argv):
         suigetsukuuge()
     elif len(argv) >= 2 and argv[1] == "suimouken":
         suimouken()
+    elif len(argv) >= 2 and argv[1] == "seiseijaku":
+        seiseijaku()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
