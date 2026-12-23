@@ -606,6 +606,27 @@ def seiseijaku():
     d.text((126, 404), "目を覚ましておれ", font=font(36), fill=INK)
     return _save(img, "seiseijaku_cover.png")
 
+# ---- 一行三昧(有料・単発): 何度も途切れながら、一本にまっすぐ通る線 ----
+def ichigyozanmai():
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    y = 335
+    xs = [(700, 790), (812, 880), (902, 1010), (1032, 1080), (1102, 1190)]
+    for a, b in xs:
+        d.line([(a, y), (b, y)], fill=INK, width=3)
+    # 途切れ目に入る短い割り込み(上下の小さな縦線)
+    for i, (a, b) in enumerate(xs[:-1]):
+        gx = (b + xs[i + 1][0]) // 2
+        dy = -26 if i % 2 == 0 else 26
+        d.line([(gx, y + dy - 12), (gx, y + dy + 12)], fill=ACCENT, width=2)
+    # 線の下に、まっすぐ通る細い一本(直心)
+    d.line([(700, y + 70), (1190, y + 70)], fill=ACCENT, width=1)
+    # タイトル
+    draw_spaced(d, "一行三昧", 118, 214, font(100), INK, 16)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "途切れても、まっすぐに", font=font(36), fill=INK)
+    return _save(img, "ichigyozanmai_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -719,6 +740,8 @@ def main(argv):
         suimouken()
     elif len(argv) >= 2 and argv[1] == "seiseijaku":
         seiseijaku()
+    elif len(argv) >= 2 and argv[1] == "ichigyozanmai":
+        ichigyozanmai()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
