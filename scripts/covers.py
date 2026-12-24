@@ -627,6 +627,25 @@ def ichigyozanmai():
     d.text((126, 404), "途切れても、まっすぐに", font=font(36), fill=INK)
     return _save(img, "ichigyozanmai_cover.png")
 
+# ---- 遍界不曽蔵(有料・単発): 等しく並ぶ粒の中に、はじめから混じっている一粒 ----
+def henkaifusanzou():
+    img = Image.new("RGB", (W, H), BG)
+    d = ImageDraw.Draw(img)
+    x0, y0, step, rad = 790, 185, 60, 11
+    for row in range(6):
+        for col in range(7):
+            x, y = x0 + col * step, y0 + row * step
+            box = [x - rad, y - rad, x + rad, y + rad]
+            if (row, col) == (3, 4):
+                d.ellipse(box, fill=ACCENT)
+            else:
+                d.ellipse(box, outline=INK, width=2)
+    # タイトル(五文字のため一段小さく)
+    draw_spaced(d, "遍界不曽蔵", 118, 222, font(92), INK, 12)
+    d.line([(126, 372), (300, 372)], fill=ACCENT, width=3)
+    d.text((126, 404), "全部、棚にあります", font=font(36), fill=INK)
+    return _save(img, "henkaifusanzou_cover.png")
+
 # ---- 温故知新(有料・単発): 古い円環を尋ね直し、そこから新しい一本が分かれ出る ----
 def onkochishin():
     import math as _m
@@ -742,6 +761,8 @@ def main(argv):
         seiseijaku()
     elif len(argv) >= 2 and argv[1] == "ichigyozanmai":
         ichigyozanmai()
+    elif len(argv) >= 2 and argv[1] == "henkaifusanzou":
+        henkaifusanzou()
     elif len(argv) >= 3 and argv[1] == "sekki":
         sekki(argv[2])
     else:
